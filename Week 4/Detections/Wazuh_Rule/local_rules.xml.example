@@ -1,0 +1,14 @@
+<group name="local,sshd,">
+
+  <rule id="100100" level="7">
+    <match>Failed password</match>
+    <description>
+      Custom Rule: SSH authentication failure detected
+    </description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failed,ssh,</group>
+  </rule>
+
+</group>
