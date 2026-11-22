@@ -1,0 +1,58 @@
+# PHISH-003 — Final Analysis
+
+## Sample ID
+
+PHISH-003
+
+## Verdict
+
+**MALICIOUS / PHISHING**
+
+## Confidence
+
+**High**
+
+## Evidence
+
+1. The email claims to be from `noreply@remotelock.com`.
+2. The Reply-To address is `divaah@hotmail.com`, which does not match the claimed sender domain.
+3. The subject creates curiosity and encourages the recipient to interact with a supposed new dashboard message.
+4. The message contains a "View Message" button.
+5. The button directs the recipient to `collabwidgetsa.unicornplatform.page` rather than `remotelock.com`.
+6. The destination is therefore unrelated to the visible sender identity.
+7. The email was sent through Amazon SES infrastructure.
+8. Microsoft 365 assigned an SCL value of 5 and the delivery headers indicate that the message was placed in Junk Email.
+9. No attachment was identified.
+
+## Authentication Assessment
+
+SPF, DKIM and DMARC all passed. However, successful authentication does not prove that the message is safe.
+
+The authentication results establish that the message was authorized for the relevant sending infrastructure/domains, but they do not establish that the sender's claimed identity and destination URL are trustworthy.
+
+## Social-Engineering Indicators
+
+The message uses a simple notification lure:
+
+- "There's a new message for you on your dashboard"
+- A prominent "View Message" button
+- Minimal context about the supposed message
+- A destination unrelated to the visible sender domain
+
+This encourages the recipient to click the button to discover the supposed message.
+
+## URL Assessment
+
+The primary suspicious URL is:
+
+hxxps://collabwidgetsa[.]unicornplatform[.]page/
+
+The URL is not hosted under `remotelock.com`. This domain mismatch is a significant phishing indicator.
+
+The URL was recorded and defanged for analysis. It was not opened directly.
+
+## Final Assessment
+
+PHISH-003 should be classified as **Malicious / Phishing** with high confidence.
+
+The combination of a Reply-To mismatch, a generic message-notification lure, and an unrelated destination domain provides strong evidence of phishing behavior.

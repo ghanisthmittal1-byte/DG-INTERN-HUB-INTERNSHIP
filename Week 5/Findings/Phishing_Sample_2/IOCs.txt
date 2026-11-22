@@ -1,0 +1,50 @@
+# PHISH-002 — IOC Extraction
+
+## Email Addresses
+
+**From:**
+
+test@cargillsbank.com
+
+**Reply-To:**
+
+fdvgovzin@gmail.com
+
+## Domains
+
+cargillsbank.com
+
+gmail.com
+
+iinet.net.au
+
+## IP Address
+
+209.85.210.227
+
+## URL / External Resource
+
+hxxp://www[.]iinet[.]net[.]au/email/img/email-gen-heading[.]png
+
+## Suspicious Content Indicators
+
+- Claim of a deceased client with $21 million
+- Request to act as the deceased person's next of kin
+- Request for access to a foreign bank account
+- Proposed financial reward of 40%
+- Request for the recipient's cooperation
+- Request to continue the conversation through the Reply-To address
+
+## Attachment
+
+None identified.
+
+## File Hash
+
+Not available — no attachment was identified.
+
+## IOC Assessment
+
+The most important indicators are the unrelated Gmail Reply-To address and the social-engineering content requesting participation in a large financial transaction.
+
+The external image URL is recorded as an IOC/reference because it appears in the HTML source, but its presence alone does not establish that the image host is malicious.

@@ -1,0 +1,45 @@
+# PHISH-001 — IOC Extraction
+
+## Email Address
+
+**Sender:**
+
+noreply@substackss.firebaseapp.com
+
+## Sender Domain
+
+substackss.firebaseapp.com
+
+## Sender IP
+
+209.85.222.71
+
+## Suspicious URL
+
+hxxps://email[.]notify[.]thinkific[.]com/c/eJwczEFOxSAQANDTwE4Cw_CBBQs3vQd_gDKxUGOx0dsb__7llZSpQQZZk_FeB_QIUfZkg2kVY3zWECORaUionQNbAL32D8kJNDw0GAOgLUYFLWAJ6Hy1FNCRQD3Pxe1Xrc7zgxuTonPII_W1Pi9h3wVsArbyvNS1v2VafNdMdH7PVf-lgI1nqT-qr3HIr7SrnufIJQ8TBep9ZD5e453gLwAA___RgTwV
+
+## URL Domain
+
+email.notify.thinkific.com
+
+## Legitimate Domain Mentioned in Email
+
+www.dbs.com.sg
+
+## Other URL
+
+hxxps://bing[.]com
+
+## Attachment
+
+None identified in the supplied email source.
+
+## File Hash
+
+Not available — no attachment was identified.
+
+## IOC Notes
+
+The main suspicious IOC is the `email.notify.thinkific.com` redirect URL. The sender domain also does not match the claimed DBS/POSB identity.
+
+The email source shows that the phishing link was already defanged in the supplied sample, so it was not opened during analysis.

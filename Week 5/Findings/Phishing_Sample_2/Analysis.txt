@@ -1,0 +1,51 @@
+# PHISH-002 — Final Analysis
+
+## Sample ID
+
+PHISH-002
+
+## Verdict
+
+**MALICIOUS / ADVANCE-FEE FRAUD SCAM**
+
+## Confidence
+
+**High**
+
+## Evidence
+
+1. The email claims to represent a lawyer acting for a deceased person who allegedly left behind $21 million.
+2. The sender asks the recipient to falsely act as the deceased person's next of kin.
+3. The message proposes transferring the alleged funds to the recipient's foreign bank account.
+4. The message proposes a financial split of 40% for the recipient, 50% for the sender and 10% for expenses.
+5. The `From` address is `test@cargillsbank.com`, while the `Reply-To` address is the unrelated `fdvgovzin@gmail.com`.
+6. The message was received from the Internet and Microsoft 365 assigned an SCL value of 5.
+7. Microsoft 365 mailbox-delivery information indicates that the message was placed in Junk Email.
+8. The email contains an external image resource hosted at `iinet.net.au`.
+9. No attachment was identified in the supplied email.
+
+## Authentication Assessment
+
+SPF, DKIM and DMARC all passed for `cargillsbank.com`.
+
+However, successful email authentication does not establish that the message is legitimate or that the person sending the message is trustworthy. The social-engineering content and Reply-To mismatch remain strong indicators of malicious intent.
+
+## Social-Engineering Indicators
+
+The message uses:
+
+- A large financial reward
+- A deceased-person inheritance story
+- Urgency concerning unclaimed funds
+- A request to impersonate a beneficiary
+- A request for a foreign bank account
+- A promise of legal protection
+- A request for cooperation and personal involvement
+
+These characteristics are consistent with an advance-fee/inheritance scam.
+
+## Final Assessment
+
+PHISH-002 should be classified as **Malicious / Advance-Fee Fraud Scam** with high confidence.
+
+The email is designed to persuade the recipient to participate in a fraudulent financial arrangement and potentially disclose financial information or provide access to a bank account.

@@ -1,0 +1,79 @@
+# WEEK 5 — COMBINED PHISHING IOC TABLE
+
+## Overview
+
+Three public email samples were analyzed using email headers, message content and embedded URLs. URLs were defanged to prevent accidental access. No live malware or attachments were executed or opened.
+
+---
+
+## IOC Table
+
+| Sample | IOC Type | IOC | Evidence / Reason | Verdict |
+|---|---|---|---|---|
+| PHISH-001 | Sender Email | `noreply@substackss[.]firebaseapp.com` | Sender claims DBS/POSB identity but uses an unrelated Firebase domain | Suspicious |
+| PHISH-001 | Sender IP | `209.85.222.71` | IP identified in Authentication-Results and X-Sender-IP | Contextual IOC |
+| PHISH-001 | URL | `hxxps://email[.]notify[.]thinkific[.]com/c/...` | "Update Your DBS Digital Token" button redirects to a non-DBS domain | Malicious |
+| PHISH-001 | Brand Impersonation | DBS/POSB | Email claims to be DBS/POSB customer support | Phishing |
+| PHISH-001 | Subject | `Account Notice: Digital Token Update Needed` | Creates urgency around an allegedly invalid authentication token | Phishing |
+| PHISH-002 | Sender Email | `test@cargillsbank[.]com` | Claims to represent a banking/legal identity | Suspicious |
+| PHISH-002 | Reply-To | `fdvgovzin@gmail[.]com` | Reply address does not match the claimed sender | Malicious indicator |
+| PHISH-002 | Sender IP | `209.85.210.227` | Identified in the email headers | Contextual IOC |
+| PHISH-002 | External URL | `hxxp://www[.]iinet[.]net[.]au/email/img/email-gen-heading[.]png` | External image resource embedded in the email | Suspicious |
+| PHISH-002 | Financial Lure | `$21 million` | Claims access to a large inheritance and asks recipient to participate | Scam indicator |
+| PHISH-002 | Social Engineering | `40% / 50% / 10%` proposed split | Attempts to persuade recipient with financial reward | Scam indicator |
+| PHISH-003 | Sender Email | `noreply@remotelock[.]com` | Visible sender claims to represent RemoteLock | Suspicious |
+| PHISH-003 | Reply-To | `divaah@hotmail[.]com` | Unrelated Hotmail address differs from visible sender | Malicious indicator |
+| PHISH-003 | Sender IP | `54.240.48.95` | Identified in Authentication-Results and X-Sender-IP | Contextual IOC |
+| PHISH-003 | Primary URL | `hxxps://collabwidgetsa[.]unicornplatform[.]page/` | "View Message" button points to unrelated domain | Malicious |
+| PHISH-003 | Subject | `New message waiting for you` | Uses a generic notification lure to encourage interaction | Phishing |
+| PHISH-003 | SCL | `5` | Microsoft 365 assigned SCL 5 and delivery headers show Junk Email handling | Detection indicator |
+
+---
+
+## Defanged URLs
+
+### PHISH-001
+
+`hxxps://email[.]notify[.]thinkific[.]com/c/eJwczEFOxSAQANDTwE4Cw_CBBQs3vQd_gDKxUGOx0dsb__7llZSpQQZZk_FeB_QIUfZkg2kVY3zWECORaUionQNbAL32D8kJNDw0GAOgLUYFLWAJ6Hy1FNCRQD3Pxe1Xrc7zgxuTonPII_W1Pi9h3wVsArbyvNS1v2VafNdMdH7PVf-lgI1nqT-qr3HIr7SrnufIJQ8TBep9ZD5e453gLwAA___RgTwV`
+
+### PHISH-002
+
+`hxxp://www[.]iinet[.]net[.]au/email/img/email-gen-heading[.]png`
+
+### PHISH-003
+
+`hxxps://collabwidgetsa[.]unicornplatform[.]page/`
+
+---
+
+## Final Verdicts
+
+| Sample | Final Classification | Confidence |
+|---|---|---|
+| PHISH-001 | Malicious / Phishing | High |
+| PHISH-002 | Malicious / Advance-Fee Fraud Scam | High |
+| PHISH-003 | Malicious / Phishing | High |
+
+---
+
+## Key Findings
+
+### PHISH-001 — Credential/Banking Phishing
+
+The message impersonates DBS/POSB and claims that the recipient's digital authentication token has expired. The message attempts to direct the recipient to an external URL instead of an official DBS domain.
+
+### PHISH-002 — Advance-Fee / Inheritance Scam
+
+The message claims that a deceased client left $21 million and asks the recipient to falsely act as the next of kin. It proposes a financial split and requests access to a foreign bank account. The unrelated Gmail Reply-To address is an additional strong indicator.
+
+### PHISH-003 — Notification-Based Phishing
+
+The message claims that a new dashboard message is waiting and provides a "View Message" button. The button points to `collabwidgetsa.unicornplatform.page` rather than the visible sender's domain. The unrelated Hotmail Reply-To address further increases suspicion.
+
+---
+
+## Analyst Conclusion
+
+All three samples contain indicators associated with malicious or fraudulent email activity. The primary indicators identified were sender-domain mismatches, Reply-To mismatches, suspicious external URLs, social-engineering lures, urgency, financial incentives and Microsoft 365 spam-filtering evidence.
+
+The URLs have been defanged so they cannot be accidentally accessed during report review.

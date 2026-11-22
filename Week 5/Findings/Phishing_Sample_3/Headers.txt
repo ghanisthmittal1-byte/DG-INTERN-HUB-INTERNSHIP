@@ -1,0 +1,47 @@
+# PHISH-003 — Header Analysis
+
+## Basic Email Information
+
+**Date:** Wed, 5 Aug 2026 12:19:46 +0000
+
+**From:** Info <noreply@remotelock.com>
+
+**Reply-To:** divaah@hotmail.com
+
+**To:** redacted@redacted.com
+
+**Subject:** New message waiting for you
+
+**Message-ID:** <0100019fd1dd8eec-67ca9bd4-2208-428e-bae6-894b060a5d5c-000000@email.amazonses.com>
+
+## Authentication Results
+
+**SPF:** Pass
+
+**DKIM:** Pass for `remotelock.com`
+
+**DKIM:** Pass for `amazonses.com`
+
+**DMARC:** Pass
+
+**CompAuth:** Pass
+
+**Sender IP:** 54.240.48.95
+
+## Header Observations
+
+The message claims to be from `noreply@remotelock.com`, but the Reply-To address is an unrelated Hotmail account:
+
+`divaah@hotmail.com`
+
+This creates a clear identity mismatch between the visible sender and the address that would receive replies.
+
+The email was sent through Amazon SES infrastructure, as indicated by the `amazonses.com` DKIM signature and Amazon SES feedback information.
+
+Microsoft 365 assigned the message an SCL value of 5 and the mailbox-delivery information indicates that it was placed in Junk Email.
+
+## Initial Header Verdict
+
+**Suspicious / Likely Phishing**
+
+The strongest header-level indicator is the mismatch between the claimed `remotelock.com` sender and the unrelated `divaah@hotmail.com` Reply-To address.

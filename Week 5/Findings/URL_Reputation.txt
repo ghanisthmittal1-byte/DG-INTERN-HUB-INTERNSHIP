@@ -1,0 +1,166 @@
+# URL REPUTATION ANALYSIS — THREE PHISHING SAMPLES
+
+## Objective
+
+The objective of this analysis was to check the reputation of URLs extracted from three public phishing email samples. The URLs were investigated using URLScan.io to identify security-vendor detections, redirects, HTTP responses, hosting information, and other indicators of suspicious activity. The URLs were defanged in the report to prevent accidental access.
+
+---
+
+## Sample 1 — iinet.net.au
+
+### URL Analyzed
+
+`hxxp://www[.]iinet[.]net[.]au/email/img/email-g...`
+
+### URLScan.io Results
+
+The URLScan.io report showed the following observations:
+
+- Detection score: **0/92**
+- HTTP status: **200**
+- Content type: **image/png**
+- Domain: `www[.]iinet[.]net[.]au`
+- IP address: `13[.]54[.]27[.]185`
+- The scanned resource was an image file.
+- Visible security vendors including Abusix, Acronis, ADMINUSLabs, AllLabs (MONITORAPP), AlienVault and Antiy-AVL showed **Clean** results.
+- No malicious detection was visible in the URLScan vendor results.
+
+### Analysis
+
+The scanned resource did not receive a malicious detection from the security vendors visible in the URLScan report. The HTTP response was successful and the content type was an image.
+
+However, a clean URLScan result does not prove that the complete email is legitimate. URL reputation applies to the specific resource that was analyzed and can change over time. Since this URL was obtained from a phishing-email investigation, it should still be considered in the context of the sender, email content, headers and other indicators.
+
+### Verdict
+
+**No malicious URL reputation detected at the time of analysis.**
+
+**Risk Level: Low URL-level concern**
+
+---
+
+# Sample 2 — email.notify.thinkific.com
+
+## URL Analyzed
+
+`hxxps://email[.]notify[.]thinkific[.]com/`
+
+### URLScan.io Results
+
+The URLScan.io report showed:
+
+- Detection score: **0/93**
+- Community score: **-77**
+- HTTP status: **404**
+- Content type: **text/plain**
+- Domain: `email[.]notify[.]thinkific[.]com`
+- IP address: `34[.]110[.]180[.]34`
+- Gridinsoft classification: **Suspicious**
+- Other visible security vendors shown in the screenshot were **Clean**.
+- URLScan.io itself displayed **No classification**.
+- The domain was displayed as approximately **5 years old**.
+- The scanned URL returned a 404 response, meaning the requested resource was not available at the time of scanning.
+
+### Analysis
+
+The URL did not receive a positive malicious detection count from the URLScan vendors shown in the screenshot. However, the **Gridinsoft Suspicious** classification and the negative community score of **-77** are indicators that the URL should not be automatically considered trustworthy.
+
+The 404 response also means that the exact resource could not be retrieved successfully during the scan. Therefore, the absence of a malicious detection should not be interpreted as proof that the URL is safe.
+
+### Verdict
+
+**Suspicious URL requiring further investigation.**
+
+**Risk Level: Medium**
+
+---
+
+# Sample 3 — collabwidgetsa.unicornplatform.page
+
+## URL Analyzed
+
+`hxxps://collabwidgetsa[.]unicornplatform[.]page/`
+
+### URLScan.io Results
+
+The URLScan.io report showed:
+
+- Detection score: **1/92**
+- Webroot classification: **Malicious**
+- Other visible security vendors shown in the screenshot were **Clean**.
+- URLScan.io displayed **No classification**.
+- HTTP status: **200**
+- Content type: **text/html**
+- Domain: `collabwidgetsa[.]unicornplatform[.]page`
+- IP address: `104[.]21[.]73[.]150`
+- The submitted URL redirected to:
+  `hxxps://r[.]dmpulsenews[.]com/analytics/`
+- The screenshot also showed a **404 page** in the captured webpage.
+- The URLScan report indicated that the URL had previous scans.
+
+### Analysis
+
+This URL produced the strongest warning among the three samples. Although most of the visible security vendors classified the URL as clean, **Webroot specifically classified it as Malicious**, resulting in an overall detection score of **1/92**.
+
+The URL also redirected from the original `unicornplatform.page` domain to the separate `r.dmpulsenews.com` domain. The presence of a redirect is important during phishing analysis because attackers may use intermediary domains to redirect victims to another destination.
+
+The captured webpage also displayed a 404 error. This does not remove the security concern because the URL's reputation and redirect behavior are separate indicators.
+
+### Verdict
+
+**Malicious / High-risk URL based on the available reputation evidence.**
+
+**Risk Level: High**
+
+---
+
+# URL REPUTATION COMPARISON
+
+| Sample | Defanged URL | Detection | Important Finding | Final Verdict |
+|---|---|---:|---|---|
+| Sample 1 | `hxxp://www[.]iinet[.]net[.]au/email/img/email-g...` | **0/92** | Visible vendors clean; image resource; HTTP 200 | **No malicious detection observed** |
+| Sample 2 | `hxxps://email[.]notify[.]thinkific[.]com/` | **0/93** | Gridinsoft marked it Suspicious; community score -77; HTTP 404 | **Suspicious** |
+| Sample 3 | `hxxps://collabwidgetsa[.]unicornplatform[.]page/` | **1/92** | Webroot marked it Malicious; URL redirected to another domain | **Malicious / High Risk** |
+
+---
+
+# IOC TABLE
+
+| IOC Type | Sample | Indicator | Reputation / Observation |
+|---|---|---|---|
+| URL | 1 | `hxxp://www[.]iinet[.]net[.]au/email/img/email-g...` | 0/92; no malicious detection observed |
+| Domain | 1 | `www[.]iinet[.]net[.]au` | Associated with the scanned image resource |
+| IP Address | 1 | `13[.]54[.]27[.]185` | Hosting IP shown by URLScan |
+| URL | 2 | `hxxps://email[.]notify[.]thinkific[.]com/` | 0/93; suspicious community/vendor indicators |
+| Domain | 2 | `email[.]notify[.]thinkific[.]com` | Gridinsoft: Suspicious |
+| IP Address | 2 | `34[.]110[.]180[.]34` | Hosting IP shown by URLScan |
+| URL | 3 | `hxxps://collabwidgetsa[.]unicornplatform[.]page/` | 1/92; Webroot: Malicious |
+| Domain | 3 | `collabwidgetsa[.]unicornplatform[.]page` | Suspicious due to malicious vendor detection |
+| Redirect Domain | 3 | `r[.]dmpulsenews[.]com` | Destination observed during URLScan analysis |
+| IP Address | 3 | `104[.]21[.]73[.]150` | IP shown for the original URL |
+
+---
+
+# OVERALL ASSESSMENT
+
+The three URLs produced different reputation results.
+
+The first URL had **0/92 detections** and the visible security vendors marked the scanned image resource as clean. Therefore, no malicious reputation was observed for that specific resource during the analysis.
+
+The second URL also had **0/93 detections**, but it had additional warning indicators. Gridinsoft classified it as **Suspicious**, and the URLScan community score was **-77**. The URL also returned a 404 response. Therefore, it was classified as suspicious rather than clean.
+
+The third URL produced the strongest warning. It had **1/92 detections**, with **Webroot identifying it as Malicious**. URLScan also showed that the URL redirected to `r[.]dmpulsenews[.]com/analytics/`. Because of the malicious vendor detection and redirect behavior, this URL was classified as high risk.
+
+These results demonstrate why phishing investigations should not rely on a single reputation score. A URL with zero detections can still require investigation when other email indicators are suspicious, while redirects, vendor classifications, community reputation and hosting information can provide additional context.
+
+---
+
+# LIMITATIONS
+
+The URL reputation results represent the state of the URLs at the time they were scanned. Security-vendor databases can change over time, and a URL may behave differently on a later scan.
+
+A **0/x detection result does not prove that a URL is safe**. It only indicates that no malicious detection was observed from the scanners represented in that particular result.
+
+Similarly, a single malicious vendor detection should be treated as an important indicator, but it should be correlated with other evidence such as email headers, sender authentication, redirects, page behavior and other IOCs before making a complete incident determination.
+
+No live malware was downloaded or executed during this analysis.

@@ -1,0 +1,49 @@
+# PHISH-002 — Header Analysis
+
+## Basic Email Information
+
+**Subject:** Re: Notice
+
+**From:** "Barr Cliford Jose" <test@cargillsbank.com>
+
+**To:** Recipients <test@cargillsbank.com>
+
+**Date:** Sun, 23 Aug 2026 13:02:50 -0700
+
+**Reply-To:** fdvgovzin@gmail.com
+
+**Message-ID:** <E1wyEPC-000Gud-2R@inspector.cargillsbank.com>
+
+**Sender IP:** 209.85.210.227
+
+## Email Authentication
+
+**SPF:** Pass
+
+**DKIM:** Pass
+
+**DMARC:** Pass
+
+**CompAuth:** Pass
+
+## Important Header Observations
+
+SPF, DKIM and DMARC all passed for `cargillsbank.com`.
+
+However, the `Reply-To` address is:
+
+`fdvgovzin@gmail.com`
+
+This does not match the `From` address, which claims to be:
+
+`test@cargillsbank.com`
+
+The message was received as an Internet-originated message and Microsoft 365 assigned an SCL value of 5. The mailbox-delivery headers indicate that the message was placed in Junk Email.
+
+The authentication results therefore do not make the message trustworthy by themselves. The content and Reply-To mismatch provide important additional evidence.
+
+## Initial Header Verdict
+
+**Suspicious / Likely Scam**
+
+The strongest header indicator is the mismatch between the authenticated From identity and the unrelated Gmail Reply-To address.

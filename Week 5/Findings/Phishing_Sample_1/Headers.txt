@@ -1,0 +1,43 @@
+# PHISH-001 — Header Analysis
+
+## Basic Email Information
+
+**Date:** Thu, 12 Feb 2026 05:15:59 +0000
+
+**Subject:** Account Notice: Digital Token Update Needed
+
+**From:** "DBS/POSB." <noreply@substackss.firebaseapp.com>
+
+**To:** redacted@redacted.com
+
+**Message-ID:** <0000000000008a523d064a99957c@google.com>
+
+## Authentication Results
+
+**SPF:** Pass
+
+**DKIM:** Pass
+
+**DMARC:** PermError — action=none
+
+**CompAuth:** Pass
+
+**Sender IP:** 209.85.222.71
+
+## Header Observations
+
+The email claims to be from DBS/POSB, but the sender address uses the domain:
+
+substackss.firebaseapp.com
+
+This does not match the expected DBS/POSB domain.
+
+The authentication results show that SPF and DKIM passed, but this does not prove that the email is legitimate. The authentication was performed for the sending infrastructure/domain shown in the headers rather than proving that the sender is genuinely DBS/POSB.
+
+The message was received by Microsoft 365 as an incoming Internet message and was marked with an SCL value of 5. The mailbox delivery information also indicates that the message was placed in Junk Email.
+
+## Initial Header Verdict
+
+**Suspicious / Likely Phishing**
+
+The strongest header-level indicator is the mismatch between the claimed DBS/POSB identity and the actual sender domain `substackss.firebaseapp.com`.

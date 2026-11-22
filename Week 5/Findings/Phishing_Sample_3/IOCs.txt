@@ -1,0 +1,73 @@
+# PHISH-003 — IOC Extraction
+
+## Email Addresses
+
+**From:**
+
+noreply@remotelock.com
+
+**Reply-To:**
+
+divaah@hotmail.com
+
+**Embedded email:**
+
+email@example.com
+
+## Domains
+
+remotelock.com
+
+hotmail.com
+
+unicornplatform.page
+
+unlayer.com
+
+tools.unlayer.com
+
+facebook.com
+
+linkedin.com
+
+instagram.com
+
+youtube.com
+
+## Sender IP
+
+54.240.48.95
+
+## Primary Suspicious URL
+
+hxxps://collabwidgetsa[.]unicornplatform[.]page/
+
+## Additional URLs
+
+hxxps://facebook[.]com/
+
+hxxps://linkedin[.]com/
+
+hxxps://instagram[.]com/
+
+hxxps://youtube[.]com/
+
+## External Image Resources
+
+hxxps://assets[.]unlayer[.]com/projects/0/1785758879147-logo26s[.]png
+
+## Attachment
+
+None identified.
+
+## File Hash
+
+Not available — no attachment was identified.
+
+## IOC Assessment
+
+The primary IOC is the `collabwidgetsa.unicornplatform.page` URL because the email presents it as the destination for the "View Message" button.
+
+The unrelated `divaah@hotmail.com` Reply-To address is also an important email-based IOC.
+
+The social-media URLs appear to be generic footer links and should not automatically be classified as malicious.

@@ -1,0 +1,30 @@
+# PHISH-001 — Final Analysis
+
+## Verdict
+
+**MALICIOUS / PHISHING**
+
+## Confidence
+
+**High**
+
+## Evidence
+
+1. The email impersonates DBS/POSB but the sender address is `noreply@substackss.firebaseapp.com`, which does not match the claimed banking organisation.
+2. The subject creates urgency by claiming that the recipient's digital authentication token is no longer valid.
+3. The email asks the recipient to update their DBS Digital Token.
+4. The "Update Your DBS Digital Token" button points to `email.notify.thinkific.com` rather than an official DBS domain.
+5. Public threat research has documented `email.notify.thinkific.com` being used as a redirector in phishing campaigns.
+6. A public ANY.RUN report for the exact URL pattern is classified as malicious activity and tagged as phishing.
+7. The email was received as an incoming Internet message and Microsoft 365 assigned an SCL value of 5; the delivery information indicates Junk Email handling.
+8. No attachment was identified in the supplied email source.
+
+## Authentication Assessment
+
+SPF passed and DKIM passed, but these results do not establish that the message was genuinely sent by DBS/POSB. They authenticate the sending infrastructure/domain represented in the message rather than validating the claimed brand identity.
+
+## Final Assessment
+
+The combination of brand impersonation, sender-domain mismatch, account-security urgency, and a suspicious third-party redirect URL provides strong evidence that this email is a phishing message.
+
+The sample should therefore be classified as **Malicious/Phishing**.
