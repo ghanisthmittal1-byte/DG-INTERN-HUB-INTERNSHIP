@@ -1,0 +1,11 @@
+Payload | Vulnerability | DVWA Level | Result
+1' OR '1'='1 | SQL Injection | Low | Successfully manipulated the SQL query and returned the vulnerable application's result
+<script>alert('XSS')</script> | Reflected XSS | Low | JavaScript alert executed in the browser
+<script>alert(1)</script> | Stored XSS | Low | Script was stored in the message field and executed when the stored content was displayed
+127.0.0.1; whoami | Command Injection | Low | Additional operating system command was executed and command output was returned
+test.php containing <?php echo "F05_TEST"; ?> | Unrestricted File Upload | Low | PHP file was accepted by the upload functionality; server-side execution was not demonstrated
+wrongpassword | Brute Force | Low | Tested as an incorrect password candidate
+password | Brute Force | Low | Tested as a password candidate
+123456 | Brute Force | Low | Tested as a password candidate
+admin | Brute Force | Low | Tested as a password candidate
+ZAP Fuzzer | Brute Force | Low | Used to send multiple password candidates to the login request
